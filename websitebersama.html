@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ucapan Terima Kasih</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+html,body{
+min-height:100%;
+overflow-x:hidden;
+}
+
+body{
+font-family:Inter,sans-serif;
+background:#f4f7fb;
+color:#1f2937;
+}
+
+/* LOGIN */
+#loginPage{
+min-height:100svh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.login-box{
+background:white;
+padding:32px;
+border-radius:14px;
+width:100%;
+max-width:380px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.login-box h2{
+text-align:center;
+margin-bottom:20px;
+color:#0f3c6e;
+}
+
+.login-box input{
+width:100%;
+padding:12px;
+margin-bottom:14px;
+border-radius:8px;
+border:1px solid #cfd8e3;
+font-size:1rem;
+}
+
+.login-box button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#1f6fd8;
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+#errorMsg{
+margin-top:12px;
+text-align:center;
+color:#dc2626;
+font-size:.9rem;
+}
+
+/* MAIN */
+#mainApp{display:none}
+
+header{
+background:linear-gradient(120deg,#0f3c6e,#1f6fd8);
+color:white;
+padding:40px 20px;
+text-align:center;
+}
+
+header h1{
+font-size:2rem;
+margin-bottom:8px;
+}
+
+.nav-tabs{
+display:flex;
+justify-content:center;
+gap:12px;
+background:white;
+padding:12px;
+box-shadow:0 4px 12px rgba(0,0,0,.06);
+position:sticky;
+top:0;
+z-index:20;
+}
+
+.tab-btn{
+border:none;
+background:transparent;
+padding:10px 18px;
+font-size:1rem;
+font-weight:500;
+color:#374151;
+cursor:pointer;
+border-bottom:3px solid transparent;
+}
+
+.tab-btn.active{
+color:#1f6fd8;
+border-color:#1f6fd8;
+}
+
+main{
+max-width:1000px;
+margin:30px auto;
+padding:0 16px 80px;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+.card{
+background:white;
+border-radius:14px;
+padding:28px;
+box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.section-title{
+font-size:1.4rem;
+font-weight:600;
+margin-bottom:18px;
+color:#0f3c6e;
+}
+
+/* HOME */
+.profile-box{
+display:flex;
+justify-content:center;
+margin-bottom:20px;
+}
+
+.profile-circle{
+width:130px;
+height:130px;
+border-radius:50%;
+background:#e5edf8;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:3rem;
+overflow:hidden;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.profile-circle img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:50%;
+}
+
+.info-text{
+text-align:center;
+line-height:1.8;
+}
+
+/* GALLERY */
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:16px;
+}
+
+.gallery-item{
+background:#f1f5fb;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 6px 12px rgba(0,0,0,.04);
+}
+
+.gallery-item img,
+.gallery-item video{
+width:100%;
+height:180px;
+object-fit:cover;
+display:block;
+}
+
+/* LETTER */
+.letter-box{
+background:#f9fbff;
+border:1px solid #e5edf8;
+padding:24px;
+border-radius:12px;
+line-height:1.8;
+white-space:pre-line;
+min-height:220px;
+}
+
+.btn-primary{
+margin-top:18px;
+padding:12px 26px;
+border:none;
+border-radius:8px;
+background:#1f6fd8;
+color:white;
+font-size:1rem;
+cursor:pointer;
+}
+
+.logout-btn{
+background:#ef4444;
+margin-left:8px;
+}
+
+footer{
+text-align:center;
+margin:40px 0 20px;
+font-size:.9rem;
+color:#6b7280;
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+  <div class="login-box">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button id="loginBtn">Masuk</button>
+    <div id="errorMsg"></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="mainApp">
+
+<header>
+  <h1 id="mainTitle">Ucapan Terima Kasih</h1>
+  <p id="subTitle"></p>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" data-page="home">Beranda</button>
+  <button class="tab-btn" data-page="gallery">Dokumentasi</button>
+  <button class="tab-btn" data-page="letter">Pesan</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+  <div class="card">
+    <div class="section-title" id="homeTitle"></div>
+
+    <!-- Foto profil -->
+    <div class="profile-box">
+      <div class="profile-circle" id="profilePicContainer">
+        <img id="profilePic" src="" alt="Foto Profil" style="display:none;">
+        <span id="profileInitial" style="display:block;">👤</span>
+      </div>
+    </div>
+
+    <div class="info-text" id="homeText"></div>
+  </div>
+</section>
+
+<section id="gallery" class="page">
+  <div class="card">
+    <div class="section-title">Dokumentasi</div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<section id="letter" class="page">
+  <div class="card">
+    <div class="section-title">Pesan Terbuka</div>
+    <div class="letter-box" id="loveLetter"></div>
+
+    <button class="btn-primary" id="rewriteBtn">Tulis ulang surat</button>
+    <button class="btn-primary logout-btn" id="logoutBtn">Logout</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+Dibuat dengan penuh rasa terima kasih
+</footer>
+
+</div>
+
+<script>
+(function(){
+
+const loginPage = document.getElementById("loginPage");
+const mainApp   = document.getElementById("mainApp");
+const errorMsg  = document.getElementById("errorMsg");
+
+const titleEl   = document.getElementById("mainTitle");
+const subTitle  = document.getElementById("subTitle");
+const homeTitle = document.getElementById("homeTitle");
+const homeText  = document.getElementById("homeText");
+
+// Elemen foto profil
+const profilePic = document.getElementById("profilePic");
+const profileInitial = document.getElementById("profileInitial");
+
+let currentUser = "";
+
+// Data untuk Ayah (dengan foto profil)
+const ayahData = {
+  title: "Terima Kasih, Ayah",
+  subtitle: "Ucapan penuh rasa hormat dan cinta",
+  homeTitle: "Untuk Ayah tercinta",
+  homeText:
+`Terima kasih, Ayah.
+Atas semua perjuangan, kerja keras, dan doa yang tidak pernah putus untukku.
+
+Terima kasih sudah selalu berusaha menjadi pelindung, penuntun, dan teladan dalam hidupku.
+Aku sangat bersyukur mempunyai Ayah seperti Ayah.`,
+  letter:
+`Ayah,
+
+Terima kasih atas semua lelah yang sering tidak pernah Ayah ceritakan.
+Terima kasih atas semua pengorbanan yang mungkin tidak selalu terlihat olehku.
+
+Aku tahu, tanpa banyak kata, Ayah selalu berusaha memberi yang terbaik.
+Semoga aku bisa menjadi anak yang membanggakan Ayah.
+
+Terima kasih, Ayah.
+Satria.`,
+  files:[
+    {type:"video", src:"dokum-ayah.mp4"} // satu video
+  ],
+  profilePic: "profil-ayah.jpeg" // ganti dengan path foto ayah
+};
+
+// Data untuk Mama (dengan foto profil)
+const mamaData = {
+  title: "Terima Kasih, Mama",
+  subtitle: "Ucapan penuh cinta dan syukur",
+  homeTitle: "Untuk Mama tersayang",
+  homeText:
+`Terima kasih, Mama.
+Atas kasih sayang, kesabaran, dan perhatian yang tidak pernah habis.
+
+Terima kasih sudah selalu ada di setiap langkah hidupku.
+Memberi semangat, doa, dan pelukan di saat aku lelah.
+
+Aku sangat bersyukur mempunyai Mama sepertimu.`,
+  letter:
+`Mama,
+
+Terima kasih atas semua perhatian kecil yang sebenarnya sangat berarti bagiku.
+Terima kasih atas semua doa yang selalu Mama kirimkan setiap hari.
+
+Aku tahu, tidak ada yang bisa menggantikan kasih seorang Mama.
+Semoga aku bisa menjadi anak yang selalu membuat Mama bangga.
+
+Terima kasih, Mama.
+Satria.`,
+  files:[
+    {type:"video", src:"dokum-mama.mp4"} // satu video
+  ],
+  profilePic: "profil-mama.jpeg" // ganti dengan path foto mama
+};
+
+// Data untuk Adik (dengan foto profil)
+const adikData = {
+  title: "Terima Kasih, Adik",
+  subtitle: "Ucapan makasih untuk adik yang nakal",
+  homeTitle: "Untuk Adikku yang nakal",
+  homeText:
+`Terima kasih, Adik.
+Atas keceriaan, tawa, dan megelne kadang-kadang.
+
+Terima kasih sudah menjadi teman, sahabat, dan bagian terindah dalam keluarga.
+Semoga kita selalu bersama dan saling mendukung, jangan malesan, nanti tambah nakal.
+
+makasih buat hadiahnya yaaa, Adik.`,
+  letter:
+`Adik,
+
+Terima kasih atas semua momen indah yang kita lalui bersama.
+Terima kasih atas senyummu yang selalu mencerahkan hari-hari.
+
+Jadilah anak yang baik, rajin belajar, dan selalu bahagia.
+Kakak bangga punya adik sepertimu, asal gak nakal.
+
+Terima kasih, Adik.
+Satria.`,
+  files:[
+    {type:"video", src:"dokum-nia.mp4"} // satu video
+  ],
+  profilePic: "profil-nia.jpeg" // ganti dengan path foto adik
+};
+
+document.getElementById("loginBtn").addEventListener("click",()=>{
+
+  const u = document.getElementById("username").value.trim();
+  const p = document.getElementById("password").value.trim();
+
+  if(u === "Nanang Yeri Kustiyoro"){ // Ayah
+    if(p === "1971"){
+      currentUser = "ayah";
+      loadUser(ayahData);
+    } else {
+      errorMsg.textContent = "wrong password";
+    }
+  } else if(u === "Triyanti Rahajeng"){ // Mama
+    if(p === "1983"){
+      currentUser = "mama";
+      loadUser(mamaData);
+    } else {
+      errorMsg.textContent = "wrong password";
+    }
+  } else if(u === "Rahmania Ananda Puteri"){ // Adik
+    if(p === "2013"){
+      currentUser = "adik";
+      loadUser(adikData);
+    } else {
+      errorMsg.textContent = "wrong password";
+    }
+  } else {
+    errorMsg.textContent = "wrong usn";
+  }
+
+});
+
+function loadUser(data){
+  loginPage.style.display = "none";
+  mainApp.style.display = "block";
+
+  titleEl.textContent  = data.title;
+  subTitle.textContent = data.subtitle;
+  homeTitle.textContent = data.homeTitle;
+  homeText.textContent  = data.homeText;
+
+  // Set foto profil
+  if (data.profilePic) {
+    profilePic.src = data.profilePic;
+    profilePic.style.display = "block";
+    profileInitial.style.display = "none";
+  } else {
+    profilePic.style.display = "none";
+    profileInitial.style.display = "block";
+    profileInitial.textContent = "👤"; // atau inisial
+  }
+
+  renderGallery(data.files);
+  startTyping(data.letter);
+}
+
+function renderGallery(files){
+  const grid = document.getElementById("galleryGrid");
+  grid.innerHTML = "";
+
+  files.forEach(f => {
+    const box = document.createElement("div");
+    box.className = "gallery-item";
+
+    if(f.type === "image"){
+      box.innerHTML = `<img src="${f.src}">`;
+    } else {
+      box.innerHTML = `<video src="${f.src}" controls></video>`;
+    }
+
+    grid.appendChild(box);
+  });
+}
+
+// tabs
+const tabs = document.querySelectorAll('.tab-btn');
+const pages = document.querySelectorAll('.page');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    pages.forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.page).classList.add('active');
+  });
+});
+
+// typing effect
+let typingTimer;
+function startTyping(text){
+  clearInterval(typingTimer);
+  const box = document.getElementById("loveLetter");
+  box.textContent = "";
+  let i = 0;
+  typingTimer = setInterval(() => {
+    box.textContent += text.charAt(i);
+    i++;
+    if(i >= text.length) clearInterval(typingTimer);
+  }, 25);
+}
+
+document.getElementById("rewriteBtn").addEventListener("click", () => {
+  if(currentUser === "ayah") startTyping(ayahData.letter);
+  if(currentUser === "mama") startTyping(mamaData.letter);
+  if(currentUser === "adik") startTyping(adikData.letter);
+});
+
+// logout
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  mainApp.style.display = "none";
+  loginPage.style.display = "flex";
+  document.getElementById("password").value = "";
+  document.getElementById("username").value = "";
+  errorMsg.textContent = "";
+  // reset foto profil
+  profilePic.style.display = "none";
+  profileInitial.style.display = "block";
+});
+
+})();
+</script>
+
+</body>
+</html>
